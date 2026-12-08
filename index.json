@@ -1,1 +1,50 @@
-
+{
+  "repository": {
+    "name": "Rollysback",
+    "vendor": "SORF Corporation",
+    "architect": "ALP_MAN",
+    "target_os": "Velvet OS 1.0",
+    "arch": "x86_64",
+    "api_version": "1.0",
+    "last_updated": "2026-12-08T21:15:00+03:00",
+    "base_url": "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main"
+  },
+  "packages": [
+    {
+      "id": "velvet-sysinfo",
+      "name": "Velvet System Info",
+      "version": "0.1.0",
+      "category": "system",
+      "description": "UEFI donanim, bellek haritasi ve GOP ekran bilgilerini goruntuleyen sistem araci.",
+      "file": "packages/velvet-sysinfo-0.1.0.vpk",
+      "size_bytes": 4096,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_offset": 64,
+      "dependencies": []
+    },
+    {
+      "id": "boncuk-pad",
+      "name": "Boncuk Pad",
+      "version": "0.1.0",
+      "category": "productivity",
+      "description": "Velvet GUI masaustu icin hafif metin ve kod goruntuleyici.",
+      "file": "packages/boncuk-pad-0.1.0.vpk",
+      "size_bytes": 6144,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_offset": 64,
+      "dependencies": []
+    },
+    {
+      "id": "sorf-calc",
+      "name": "SORF Calculator",
+      "version": "0.1.0",
+      "category": "utilities",
+      "description": "Retro-futuristik arayuzlu temel ve onaltilik (HEX) hesap makinesi.",
+      "file": "packages/sorf-calc-0.1.0.vpk",
+      "size_bytes": 5120,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_offset": 64,
+      "dependencies": []
+    }
+  ]
+}
