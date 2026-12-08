@@ -17,8 +17,8 @@
       "category": "system",
       "description": "UEFI donanim, bellek haritasi ve GOP ekran bilgilerini goruntuleyen sistem araci.",
       "file": "packages/velvet-sysinfo-0.1.0.vpk",
-      "size_bytes": 4096,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 80,
+      "sha256": "75493647c315ab4e94262fbab2e25d1ef0c86302183a2c5ab7a5a904d856adc1",
       "entry_offset": 64,
       "dependencies": []
     },
