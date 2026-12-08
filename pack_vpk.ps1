@@ -1,56 +1,56 @@
 param(
-    [Parameter(Mandatory=$true)][string]$PackageId,
-    [Parameter(Mandatory=$true)][string]$Version,
-    [Parameter(Mandatory=$true)][string]$InputBinPath,
-    [string]$OutputDir = ".\packages"
+    [string]$RepoUrl = "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main",
+    [string]$TargetAppsDir = ".\iso_root\APPS",
+    [string]$PackageId = "all"
 )
 
-if (-not (Test-Path $InputBinPath)) {
-    Write-Host "HATA: Girdi dosyasi bulunamadi -> $InputBinPath" -ForegroundColor Red
+Write-Host "=== SORF CORPORATION - ROLLY PACKAGE SYNC v0.1 ===" -ForegroundColor Cyan
+
+if (-not (Test-Path $TargetAppsDir)) {
+    New-Item -ItemType Directory -Path $TargetAppsDir -Force | Out-Null
+}
+
+$indexUrl = "$RepoUrl/index.json"
+Write-Host "[1/3] Rollysback katalogu okunuyor: $indexUrl" -ForegroundColor Yellow
+
+try {
+    $catalog = Invoke-RestMethod -Uri $indexUrl -Method Get -ErrorAction Stop
+} catch {
+    Write-Host "HATA: index.json alinamadi! GitHub deposunun Public oldugundan ve URL'nin dogrulugundan emin ol." -ForegroundColor Red
     exit 1
 }
 
-if (-not (Test-Path $OutputDir)) {
-    New-Item -ItemType Directory -Path $OutputDir | Out-Null
+$packages = $catalog.packages
+if ($PackageId -ne "all") {
+    $packages = $packages | Where-Object { $_.id -eq $PackageId }
 }
 
-$payload = [System.IO.File]::ReadAllBytes((Resolve-Path $InputBinPath))
-$header = New-Object byte[] 64
+if (-not $packages) {
+    Write-Host "UYARI: Indirilecek uygun paket bulunamadi." -ForegroundColor Yellow
+    exit 0
+}
 
-# 1. Magic: "VPK1" (0..3)
-$magicBytes = [System.Text.Encoding]::ASCII.GetBytes("VPK1")
-[Array]::Copy($magicBytes, 0, $header, 0, 4)
+Write-Host "[2/3] Paketler indiriliyor ve SHA-256 dogrulamasi yapiliyor..." -ForegroundColor Yellow
 
-# 2. Format Version = 1 (4..5) & Arch = 0x01 x86_64 (6..7)
-[Array]::Copy([BitConverter]::GetBytes([uint16]1), 0, $header, 4, 2)
-[Array]::Copy([BitConverter]::GetBytes([uint16]1), 0, $header, 6, 2)
+foreach ($pkg in $packages) {
+    $pkgUrl = "$RepoUrl/$($pkg.file)"
+    $fileName = Split-Path $pkg.file -Leaf
+    $destPath = Join-Path $TargetAppsDir $fileName
 
-# 3. Package ID (8..31 - max 23 karakter + null)
-$idBytes = [System.Text.Encoding]::ASCII.GetBytes($PackageId)
-$idLen = [Math]::Min($idBytes.Length, 23)
-[Array]::Copy($idBytes, 0, $header, 8, $idLen)
+    Write-Host " -> Indiriliyor: $($pkg.name) ($($pkg.version))..." -NoNewline
+    try {
+        Invoke-WebRequest -Uri $pkgUrl -OutFile $destPath -ErrorAction Stop
+        $actualHash = (Get-FileHash -Path $destPath -Algorithm SHA256).Hash.ToLower()
 
-# 4. Version (32..43 - max 11 karakter + null)
-$verBytes = [System.Text.Encoding]::ASCII.GetBytes($Version)
-$verLen = [Math]::Min($verBytes.Length, 11)
-[Array]::Copy($verBytes, 0, $header, 32, $verLen)
+        if ($pkg.sha256 -ne "0000000000000000000000000000000000000000000000000000000000000000" -and $actualHash -ne $pkg.sha256.ToLower()) {
+            Remove-Item $destPath -Force
+            Write-Host " [SHA-256 HATASI!]" -ForegroundColor Red
+        } else {
+            Write-Host " [OK - $((Get-Item $destPath).Length) bayt]" -ForegroundColor Green
+        }
+    } catch {
+        Write-Host " [INDIRME HATASI]" -ForegroundColor Red
+    }
+}
 
-# 5. Payload Size (44..47) & Entry Offset = 64 (48..51)
-[Array]::Copy([BitConverter]::GetBytes([uint32]$payload.Length), 0, $header, 44, 4)
-[Array]::Copy([BitConverter]::GetBytes([uint32]64), 0, $header, 48, 4)
-
-# Header + Payload birlestir ve .vpk olarak yaz
-$outFileName = "$PackageId-$Version.vpk"
-$outFullPath = Join-Path $OutputDir $outFileName
-
-$finalBytes = New-Object byte[] ($header.Length + $payload.Length)
-[Array]::Copy($header, 0, $finalBytes, 0, 64)
-[Array]::Copy($payload, 0, $finalBytes, 64, $payload.Length)
-[System.IO.File]::WriteAllBytes($outFullPath, $finalBytes)
-
-# SHA-256 hesapla
-$hash = (Get-FileHash -Path $outFullPath -Algorithm SHA256).Hash.ToLower()
-
-Write-Host "`nBASARILI: Paket olusturuldu -> $outFullPath" -ForegroundColor Green
-Write-Host "Toplam Boyut (size_bytes) : $($finalBytes.Length)" -ForegroundColor Cyan
-Write-Host "SHA-256 Ozeti (sha256)    : $hash`n" -ForegroundColor Yellow
+Write-Host "[3/3] Senkronizasyon tamamlandi! Paketler '$TargetAppsDir' dizinine hazirlandi." -ForegroundColor Cyan
