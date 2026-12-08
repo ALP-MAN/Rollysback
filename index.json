@@ -2,12 +2,12 @@
   "repository": {
     "name": "Rollysback",
     "vendor": "SORF Corporation",
-    "architect": "ALP_MAN-001",
+    "architect": "ALP_MAN",
     "target_os": "Velvet OS 1.0",
     "arch": "x86_64",
     "api_version": "1.0",
     "last_updated": "2026-12-08T21:15:00+03:00",
-    "base_url": "https://raw.githubusercontent.com/ALP-MAN-001/Rollysback/main"
+    "base_url": "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main"
   },
   "packages": [
     {
