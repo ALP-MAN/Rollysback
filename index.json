@@ -1,50 +1,104 @@
-{
-  "repository": {
-    "name": "Rollysback",
-    "vendor": "SORF Corporation",
-    "architect": "ALP_MAN",
-    "target_os": "Velvet OS 1.0",
-    "arch": "x86_64",
-    "api_version": "1.0",
-    "last_updated": "2026-12-08T21:15:00+03:00",
-    "base_url": "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main"
-  },
-  "packages": [
-    {
-      "id": "velvet-sysinfo",
-      "name": "Velvet System Info",
-      "version": "0.1.0",
-      "category": "system",
-      "description": "UEFI donanim, bellek haritasi ve GOP ekran bilgilerini goruntuleyen sistem araci.",
-      "file": "packages/velvet-sysinfo-0.1.0.vpk",
-      "size_bytes": 80,
-      "sha256": "75493647c315ab4e94262fbab2e25d1ef0c86302183a2c5ab7a5a904d856adc1",
-      "entry_offset": 64,
-      "dependencies": []
-    },
-    {
-      "id": "boncuk-pad",
-      "name": "Boncuk Pad",
-      "version": "0.1.0",
-      "category": "productivity",
-      "description": "Velvet GUI masaustu icin hafif metin ve kod goruntuleyici.",
-      "file": "packages/boncuk-pad-0.1.0.vpk",
-      "size_bytes": 6144,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "entry_offset": 64,
-      "dependencies": []
-    },
-    {
-      "id": "sorf-calc",
-      "name": "SORF Calculator",
-      "version": "0.1.0",
-      "category": "utilities",
-      "description": "Retro-futuristik arayuzlu temel ve onaltilik (HEX) hesap makinesi.",
-      "file": "packages/sorf-calc-0.1.0.vpk",
-      "size_bytes": 5120,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "entry_offset": 64,
-      "dependencies": []
-    }
-  ]
+﻿{
+    "repository":  "ALP-MAN/Rollysback",
+    "format_version":  1,
+    "updated_at_utc":  "2026-12-11T20:38:19Z",
+    "supported_arches":  [
+                             "x86_64",
+                             "ia32",
+                             "armv7",
+                             "aarch64"
+                         ],
+    "package_count":  9,
+    "packages":  [
+                     {
+                         "id":  "velvet-kadikoy-theme",
+                         "version":  "0.1.0",
+                         "arch":  "x86_64",
+                         "arch_code":  1,
+                         "path":  "packages/x86_64/velvet-kadikoy-theme-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/x86_64/velvet-kadikoy-theme-0.1.0.vpk",
+                         "size_bytes":  256,
+                         "sha256":  "94e4599a806912deac088123ed3903f101e0a98f24057545da26c0fea37a0431"
+                     },
+                     {
+                         "id":  "velvet-shell",
+                         "version":  "0.1.0",
+                         "arch":  "x86_64",
+                         "arch_code":  1,
+                         "path":  "packages/x86_64/velvet-shell-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/x86_64/velvet-shell-0.1.0.vpk",
+                         "size_bytes":  201,
+                         "sha256":  "32e18f827420789f767672685999b37476edab81c45f9a068894cb8e676246a1"
+                     },
+                     {
+                         "id":  "velvet-sysinfo",
+                         "version":  "0.1.0",
+                         "arch":  "x86_64",
+                         "arch_code":  1,
+                         "path":  "packages/x86_64/velvet-sysinfo-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/x86_64/velvet-sysinfo-0.1.0.vpk",
+                         "size_bytes":  80,
+                         "sha256":  "75493647c315ab4e94262fbab2e25d1ef0c86302183a2c5ab7a5a904d856adc1"
+                     },
+                     {
+                         "id":  "velvet-kadikoy-theme",
+                         "version":  "0.1.0",
+                         "arch":  "ia32",
+                         "arch_code":  2,
+                         "path":  "packages/ia32/velvet-kadikoy-theme-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/ia32/velvet-kadikoy-theme-0.1.0.vpk",
+                         "size_bytes":  244,
+                         "sha256":  "71e3213a093e5f5e791bc6825d7e4cc14bc9a73c58c6965a9a84079ba7b443f5"
+                     },
+                     {
+                         "id":  "velvet-shell",
+                         "version":  "0.1.0",
+                         "arch":  "ia32",
+                         "arch_code":  2,
+                         "path":  "packages/ia32/velvet-shell-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/ia32/velvet-shell-0.1.0.vpk",
+                         "size_bytes":  197,
+                         "sha256":  "c8005b25902e36162750ed9b29149a4e647be3a14e69866e5d9c855e04112ec9"
+                     },
+                     {
+                         "id":  "velvet-kadikoy-theme",
+                         "version":  "0.1.0",
+                         "arch":  "armv7",
+                         "arch_code":  3,
+                         "path":  "packages/armv7/velvet-kadikoy-theme-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/armv7/velvet-kadikoy-theme-0.1.0.vpk",
+                         "size_bytes":  284,
+                         "sha256":  "03c0fe2d16443bc9a98e5c33617cc034508d35c57425be5da4095bb323543f64"
+                     },
+                     {
+                         "id":  "velvet-shell",
+                         "version":  "0.1.0",
+                         "arch":  "armv7",
+                         "arch_code":  3,
+                         "path":  "packages/armv7/velvet-shell-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/armv7/velvet-shell-0.1.0.vpk",
+                         "size_bytes":  233,
+                         "sha256":  "fb14350ae69f0b81006cf7ff0ea35385f820e1fe11ab3987329e27439319aeed"
+                     },
+                     {
+                         "id":  "velvet-kadikoy-theme",
+                         "version":  "0.1.0",
+                         "arch":  "aarch64",
+                         "arch_code":  4,
+                         "path":  "packages/aarch64/velvet-kadikoy-theme-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/aarch64/velvet-kadikoy-theme-0.1.0.vpk",
+                         "size_bytes":  280,
+                         "sha256":  "3d611f99f34f65f76ec20c582db4ec9ee42a4ad855ce05914bea3fd903bfdaf0"
+                     },
+                     {
+                         "id":  "velvet-shell",
+                         "version":  "0.1.0",
+                         "arch":  "aarch64",
+                         "arch_code":  4,
+                         "path":  "packages/aarch64/velvet-shell-0.1.0.vpk",
+                         "download_url":  "https://raw.githubusercontent.com/ALP-MAN/Rollysback/main/packages/aarch64/velvet-shell-0.1.0.vpk",
+                         "size_bytes":  237,
+                         "sha256":  "7245fbb7094a17dcc434d3f218ca639d062ea221cc75aa949f66b9fd5c7b8717"
+                     }
+                 ]
 }
